@@ -34,7 +34,26 @@ function building(x,z,w,h,d){const base=buildingMats[Math.floor(Math.random()*bu
 for(let x=-260;x<=260;x+=55)for(let z=-260;z<=260;z+=38){if(Math.abs(x)<19||Math.abs(z)<19)continue;building(x+(Math.random()-.5)*5,z+(Math.random()-.5)*5,15+Math.random()*7,18+Math.random()*65,15+Math.random()*7);}
 // Street lights
 for(let z=-260;z<=260;z+=30)for(const x of [-13,13]){const pole=new THREE.Mesh(new THREE.CylinderGeometry(.09,.14,6,8),mat(0x303940,.7,.3));pole.position.set(x,3,z);scene.add(pole);const arm=new THREE.Mesh(new THREE.BoxGeometry(1.7,.12,.12),pole.material);arm.position.set(x+(x>0?-0.8:.8),5.8,z);scene.add(arm);const bulb=new THREE.Mesh(new THREE.BoxGeometry(.65,.12,.35),mat(0xffedbd,.1,.25,0x776033));bulb.position.set(x+(x>0?-1.5:1.5),5.7,z);scene.add(bulb);}
-// Car body — original M5-inspired sports sedan silhouette
+// 3D pedestrians on sidewalks
+(()=>{
+ const peopleMat=[0x263b55,0x5b2929,0x344b35,0x454545,0x66513b];
+ for(let i=0;i<12;i++){
+  const p=new THREE.Group();
+  const side=i%2===0?-1:1;
+  const z=-220+Math.floor(i/2)*38;
+  const x=side*(10.5+(i%3)*1.2);
+  const color=peopleMat[i%peopleMat.length];
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(.22,.3,.85,6),new THREE.MeshStandardMaterial({color}));
+  body.position.y=1.05;p.add(body);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.19,7,6),new THREE.MeshStandardMaterial({color:0xc58f6b}));
+  head.position.y=1.62;p.add(head);
+  for(const dx of [-.13,.13]){
+   const leg=new THREE.Mesh(new THREE.BoxGeometry(.13,.55,.15),new THREE.MeshStandardMaterial({color:0x20252b}));
+   leg.position.set(dx,.35,0);p.add(leg);
+  }
+  p.position.set(x,0,z);scene.add(p);
+ }
+})();// Car body — original M5-inspired sports sedan silhouette
 const car=new THREE.Group();scene.add(car);const paint=mat(0x182b3b,.82,.22),black=mat(0x090e13,.25,.32),rubber=mat(0x101214,0,.92),rim=mat(0xb9c3ca,.9,.2),glass=mat(0x152c3b,.75,.16),light=mat(0xe8f6ff,.25,.2,0x667788),tail=mat(0xff1726,.2,.22,0x6b0000);
 function box(parent,w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
 box(car,2.2,.62,4.75,0,.78,0,paint);box(car,2.02,.12,4.1,0,1.12,-.03,black);box(car,1.88,.58,2.35,0,1.36,-.38,paint);box(car,1.72,.46,1.92,0,1.4,-.36,glass);box(car,2.12,.18,.2,0,.58,2.42,black);box(car,2.12,.18,.2,0,.58,-2.42,black);box(car,2.08,.12,.12,0,1.13,-2.22,black);
