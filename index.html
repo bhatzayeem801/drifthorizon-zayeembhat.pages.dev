@@ -18,7 +18,7 @@
 if(!window.THREE){document.getElementById('panel').innerHTML='<h1>Cannot load 3D engine</h1><p>Please connect to the internet and reload this page.</p>';return;}
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9eb9ca);scene.fog=new THREE.Fog(0x9eb9ca,100,360);
 const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,700);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.15));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({antialias:false});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.15));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xe6f4ff,0x4d5b54,1.7));const sun=new THREE.DirectionalLight(0xfff1d9,2.4);sun.position.set(-55,90,35);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.camera.left=-100;sun.shadow.camera.right=100;sun.shadow.camera.top=100;sun.shadow.camera.bottom=-100;scene.add(sun);
 const mat=(color,metalness=0,roughness=.6,emissive=0)=>new THREE.MeshStandardMaterial({color,metalness,roughness,emissive});
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(650,650),mat(0x526451,0,.95));ground.rotation.x=-Math.PI/2;ground.position.y=-.13;ground.receiveShadow=true;scene.add(ground);
