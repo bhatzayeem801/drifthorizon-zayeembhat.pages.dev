@@ -10,7 +10,7 @@
 <div id="hud"><div id="brand">DRIFT HORIZON</div><div id="speed">0 <small style="font-size:12px">km/h</small></div><div id="meta">DRIFT 0 · BEST 0</div></div>
 <div id="tip">WASD / arrows · Space handbrake · C camera</div>
 <div id="actions"><button id="cam">CAM</button><button id="sound">SOUND ON</button></div>
-<div id="mobile"><div class="cluster"><button class="drive" id="left">◀</button><button class="drive" id="right">▶</button></div><div class="cluster right"><button class="small" id="hand">HANDBRAKE</button><button class="drive brake" id="brake">▼</button><button class="drive gas" id="gas">▲</button></div></div>
+<div id="mobile"><div class="cluster"><button class="drive" id="left">◀</button><button class="drive" id="right">▶</button></div><div class="cluster right"><button class="small" id="hand">HANDBRAKE</button><button class="drive brake" id="brake">▼<<button class="small" id="lights">LIGHTS OFF</button>/button><button class="drive gas" id="gas">▲</button></div></div>
 <div id="menu"><div id="panel"><h1>DRIFT HORIZON</h1><p>Free 3D city-driving prototype<br>Modern skyline · sports sedan · cockpit camera · handbrake drift</p><button id="start">START DRIVING</button><div id="note">This is an early prototype. Internet is needed to load the 3D engine.</div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
