@@ -56,7 +56,12 @@ for(let z=-260;z<=260;z+=30)for(const x of [-13,13]){const pole=new THREE.Mesh(n
 })();// Car body — original M5-inspired sports sedan silhouette
 const car=new THREE.Group()
 let headlightsOn=false;
-const headlightMat=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:0});;scene.add(car);const paint=mat(0x182b3b,.82,.22),black=mat(0x090e13,.25,.32),rubber=mat(0x101214,0,.92),rim=mat(0xb9c3ca,.9,.2),glass=mat(0x152c3b,.75,.16),light=mat(0xe8f6ff,.25,.2,0x667788),tail=mat(0xff1726,.2,.22,0x6b0000);
+const headlightMat=
+const headlight1=new THREE.Mesh(new THREE.BoxGeometry(.55,.18,.08),headlightMat);
+const headlight2=new THREE.Mesh(new THREE.BoxGeometry(.55,.18,.08),headlightMat);
+headlight1.position.set(-.7,1.05,2.4);
+headlight2.position.set(.7,1.05,2.4);
+car.add(headlight1,headlight2);new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:0});;scene.add(car);const paint=mat(0x182b3b,.82,.22),black=mat(0x090e13,.25,.32),rubber=mat(0x101214,0,.92),rim=mat(0xb9c3ca,.9,.2),glass=mat(0x152c3b,.75,.16),light=mat(0xe8f6ff,.25,.2,0x667788),tail=mat(0xff1726,.2,.22,0x6b0000);
 function box(parent,w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
 box(car,2.2,.62,4.75,0,.78,0,paint);box(car,2.02,.12,4.1,0,1.12,-.03,black);box(car,1.88,.58,2.35,0,1.36,-.38,paint);box(car,1.72,.46,1.92,0,1.4,-.36,glass);box(car,2.12,.18,.2,0,.58,2.42,black);box(car,2.12,.18,.2,0,.58,-2.42,black);box(car,2.08,.12,.12,0,1.13,-2.22,black);
 for(const x of [-.76,.76]){box(car,.46,.16,.08,x,.94,2.4,light);box(car,.46,.16,.08,x,.94,-2.4,tail);}
