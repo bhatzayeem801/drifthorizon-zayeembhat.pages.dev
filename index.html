@@ -110,37 +110,7 @@ for(let x=-130;x<=130;x+=20) {
 
 // Car
 function createCar(color) {
-  const car=new THREE.Group();
 
-  const body=new THREE.Mesh(
-    new THREE.BoxGeometry(2.2,0.7,4.4),
-    material(color)
-  );
-  body.position.y=0.9;
-  car.add(body);
-
-  const cabin=new THREE.Mesh(
-    new THREE.BoxGeometry(1.8,0.7,2.1),
-    material(0x263d50)
-  );
-  cabin.position.set(0,1.55,0);
-  car.add(cabin);
-
-  for(const x of [-1.1,1.1]) {
-    for(const z of [-1.4,1.4]) {
-      const wheel=new THREE.Mesh(
-        new THREE.CylinderGeometry(0.42,0.42,0.25,10),
-        material(0x111111)
-      );
-      wheel.rotation.z=Math.PI/2;
-      wheel.position.set(x,0.45,z);
-      car.add(wheel);
-    }
-  }
-
-  scene.add(car);
-  return car;
-}
 
 const player=createCar(0x174eaa);
 player.position.set(0,0,0);
