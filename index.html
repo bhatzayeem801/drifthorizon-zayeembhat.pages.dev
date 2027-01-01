@@ -471,8 +471,7 @@ function animate() {
   if(keys.left || keys.a || keys.arrowleft) steering=1;
   if(keys.right || keys.d || keys.arrowright) steering=-1;
 
-  player.rotation.y+=steering*0.025*(0.3+Math.abs(speed));
-
+  player.rotation.y+=steering*0.018*(Math.abs(speed)+0.2);
   player.position.x+=Math.sin(player.rotation.y)*speed;
   player.position.z-=Math.cos(player.rotation.y)*speed;
 
