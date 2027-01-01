@@ -108,82 +108,115 @@ for(let x=-130;x<=130;x+=20) {
   }
 }
 
-// Car
+
+// BMW STYLE CAR
 function createCar(color) {
   const car = new THREE.Group();
 
   const paint = new THREE.MeshStandardMaterial({
     color: color,
-    metalness: 0.65,
-    roughness: 0.3
+    metalness: 0.7,
+    roughness: 0.25
   });
 
   const glass = new THREE.MeshStandardMaterial({
-    color: 0x172c3b,
-    metalness: 0.3,
+    color: 0x102536,
+    metalness: 0.4,
     roughness: 0.2
   });
 
   const black = material(0x111111);
   const silver = material(0xaaaaaa);
 
-  // Main body
+  // Lower body
   const body = new THREE.Mesh(
-    new THREE.BoxGeometry(2.15,0.65,4.5),paint
+    new THREE.BoxGeometry(2.15,0.55,4.6),paint
   );
-  body.position.y=0.9;
+  body.position.y=0.85;
   car.add(body);
 
-  // Front bonnet
+  // Bonnet
   const bonnet = new THREE.Mesh(
-    new THREE.BoxGeometry(2.1,0.18,1.4),paint
+    new THREE.BoxGeometry(2.05,0.18,1.45),paint
   );
-  bonnet.position.set(0,1.2,-1.45);
+  bonnet.position.set(0,1.16,-1.45);
   car.add(bonnet);
 
-  // Roof
-  const roof = new THREE.Mesh(
-    new THREE.BoxGeometry(1.75,0.65,2.1),paint
+  // Front bumper
+  const bumper = new THREE.Mesh(
+    new THREE.BoxGeometry(2.12,0.25,0.18),black
   );
-  roof.position.set(0,1.5,0.1);
+  bumper.position.set(0,0.65,-2.32);
+  car.add(bumper);
+
+  // BMW style grille only on blue player car
+  if(color === 0x174eaa) {
+    for(let x of [-0.35,0.35]) {
+      const grille = new THREE.Mesh(
+        new THREE.BoxGeometry(0.32,0.38,0.09),black
+      );
+      grille.position.set(x,0.95,-2.36);
+      car.add(grille);
+    }
+  }
+
+  // Cabin roof
+  const roof = new THREE.Mesh(
+    new THREE.BoxGeometry(1.7,0.55,2.05),paint
+  );
+  roof.position.set(0,1.52,0.15);
   car.add(roof);
 
-  // Windows
-  const windowGlass = new THREE.Mesh(
-    new THREE.BoxGeometry(1.78,0.48,1.95),glass
+  // Front windshield
+  const windshield = new THREE.Mesh(
+    new THREE.BoxGeometry(1.68,0.48,0.07),glass
   );
-  windowGlass.position.set(0,1.55,0.1);
-  car.add(windowGlass);
+  windshield.position.set(0,1.52,-0.92);
+  windshield.rotation.x=-0.2;
+  car.add(windshield);
 
-  // Front grille - only player car
-if(color === 0x174eaa) {
-  for(let x of [-0.35,0.35]) {
-    const grille = new THREE.Mesh(
-      new THREE.BoxGeometry(0.35,0.38,0.08),
-      black
+  // Rear windshield
+  const rearGlass = new THREE.Mesh(
+    new THREE.BoxGeometry(1.65,0.42,0.07),glass
+  );
+  rearGlass.position.set(0,1.53,1.18);
+  rearGlass.rotation.x=0.2;
+  car.add(rearGlass);
+
+  // Side windows
+  for(let x of [-0.87,0.87]) {
+    const sideGlass = new THREE.Mesh(
+      new THREE.BoxGeometry(0.06,0.42,1.75),glass
     );
-    grille.position.set(x,0.95,-2.3);
-    car.add(grille);
+    sideGlass.position.set(x,1.55,0.12);
+    car.add(sideGlass);
   }
-};
-    
-  
 
   // Headlights
   for(let x of [-0.75,0.75]) {
     const lamp = new THREE.Mesh(
-      new THREE.BoxGeometry(0.55,0.2,0.1),
+      new THREE.BoxGeometry(0.5,0.18,0.1),
       material(0xe9f5ff)
     );
-    lamp.position.set(x,1.05,-2.3);
+    lamp.position.set(x,1.03,-2.35);
     car.add(lamp);
   }
 
-  // Wheels
+  // Rear lights
+  for(let x of [-0.75,0.75]) {
+    const lamp = new THREE.Mesh(
+      new THREE.BoxGeometry(0.45,0.18,0.1),
+      material(0xff2222)
+    );
+    lamp.position.set(x,1.02,2.35);
+    car.add(lamp);
+  }
+
+  // Wheels and rims
   for(let x of [-1.08,1.08]) {
     for(let z of [-1.5,1.5]) {
       const wheel = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.43,0.43,0.28,16),
+        new THREE.CylinderGeometry(0.43,0.43,0.28,20),
         black
       );
       wheel.rotation.z=Math.PI/2;
@@ -191,7 +224,7 @@ if(color === 0x174eaa) {
       car.add(wheel);
 
       const rim = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.23,0.23,0.3,12),
+        new THREE.CylinderGeometry(0.24,0.24,0.3,16),
         silver
       );
       rim.rotation.z=Math.PI/2;
@@ -200,18 +233,19 @@ if(color === 0x174eaa) {
     }
   }
 
-  // Mirrors
+  // Side mirrors
   for(let x of [-1.15,1.15]) {
-    const mirror=new THREE.Mesh(
-      new THREE.BoxGeometry(0.3,0.2,0.4),paint
+    const mirror = new THREE.Mesh(
+      new THREE.BoxGeometry(0.28,0.18,0.35),paint
     );
-    mirror.position.set(x,1.4,-0.45);
+    mirror.position.set(x,1.35,-0.55);
     car.add(mirror);
   }
 
   scene.add(car);
   return car;
-  }
+}
+
 
 const player=createCar(0x174eaa);
 player.position.set(0,0,0);
