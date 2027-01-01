@@ -71,7 +71,74 @@ function block(x,y,z,w,h,d,color) {
 block(0,-0.3,0,320,0.4,320,0x56834c);
 
 // Roads
+
+// Realistic city roads and buildings
 for(let p=-120;p<=120;p+=40) {
+  block(p,0,0,12,0.1,320,0x303438);
+  block(0,0,p,320,0.1,12,0x303438);
+
+  // Road lane markings
+  for(let q=-145;q<145;q+=12) {
+    block(p,0.07,q,0.18,0.02,5,0xffffff);
+    block(q,0.07,p,5,0.02,0.18,0xffffff);
+  }
+}
+
+// Colourful modern buildings
+const colours=[
+  0xe9a36c,0x83b7d9,0xd6c7a9,
+  0xb18ac7,0xd77c72,0x91b99b
+];
+
+const windowMat=material(0x9ed7ed);
+const darkMat=material(0x30343a);
+
+for(let x=-130;x<=130;x+=20) {
+  for(let z=-130;z<=130;z+=20) {
+    if(x%40===0 || z%40===0) continue;
+
+    const h=12+Math.random()*22;
+    const colour=colours[
+      Math.floor(Math.random()*colours.length)
+    ];
+
+    // Main building
+    block(x,h/2,z,12,h,12,colour);
+
+    // Roof border
+    block(x,h+0.15,z,12.5,0.3,12.5,0x555b63);
+
+    // Front windows
+    for(let y=3;y<h-1;y+=4) {
+      for(let wx of [-3,0,3]) {
+        block(x+wx,y,z-6.1,1.5,1.8,0.12,0x263b50);
+        block(x+wx,y,z-6.18,1.2,1.5,0.08,0x9ed7ed);
+      }
+    }
+
+    // Side windows
+    for(let y=3;y<h-1;y+=4) {
+      for(let wz of [-3,0,3]) {
+        block(x+6.1,y,z+wz,0.12,1.8,1.5,0x263b50);
+        block(x+6.18,y,z+wz,0.08,1.5,1.2,0x9ed7ed);
+      }
+    }
+
+    // Footpath
+    block(x+8,0.2,z,3,0.4,14,0xbab8ad);
+
+    // Trees
+    block(x+9,1.2,z+5,0.5,2.4,0x765033);
+
+    const tree=new THREE.Mesh(
+      new THREE.SphereGeometry(2,7,6),
+      material(0x247b36)
+    );
+    tree.position.set(x+9,3,z+5);
+    scene.add(tree);
+  }
+}
+
   block(p,0,0,12,0.1,320,0x303438);
   block(0,0,p,320,0.1,12,0x303438);
 
