@@ -517,18 +517,7 @@ function animate() {
 
   camera3D.lookAt(cameraTarget);
   }
-    camera3D.position.set(
-      player.position.x,
-      2,
-      player.position.z
-    );
-    camera3D.lookAt(
-      player.position.x-Math.sin(player.rotation.y)*10,
-      1,
-      player.position.z+Math.cos(player.rotation.y)*10
-    );
-  }
-
+    
   document.getElementById("speed").textContent=
     Math.round(Math.abs(speed)*160)+" KM/H";
 updatePeople();
