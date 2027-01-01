@@ -155,11 +155,17 @@ function createCar(color) {
   windowGlass.position.set(0,1.55,0.1);
   car.add(windowGlass);
 
-  // Front grille
+  // Front grille - only player car
+if(color === 0x174eaa) {
   for(let x of [-0.35,0.35]) {
     const grille = new THREE.Mesh(
-      new THREE.BoxGeometry(0.35,0.38,0.08),black
+      new THREE.BoxGeometry(0.35,0.38,0.08),
+      black
     );
+    grille.position.set(x,0.95,-2.3);
+    car.add(grille);
+  }
+};
     grille.position.set(x,0.95,-2.3);
     car.add(grille);
   }
