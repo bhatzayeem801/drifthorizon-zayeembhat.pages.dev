@@ -191,7 +191,77 @@ addEventListener("keyup",e=>{
 document.getElementById("camera").onclick=()=>{
   cameraMode=(cameraMode+1)%2;
 };
+// CITY TRAFFIC LIGHTS
+const signals = [];
 
+function makeSignal(x,z) {
+  const pole = block(x,2,z,0.2,4,0.2,0x333333);
+  block(x,4,z,0.8,2,0.5,0x222222);
+
+  const red = new THREE.Mesh(
+    new THREE.SphereGeometry(0.22,8,8),
+    material(0xff0000)
+  );
+  red.position.set(x,4.6,z+0.3);
+  scene.add(red);
+
+  const yellow = new THREE.Mesh(
+    new THREE.SphereGeometry(0.22,8,8),
+    material(0x555500)
+  );
+  yellow.position.set(x,4,z+0.3);
+  scene.add(yellow);
+
+  const green = new THREE.Mesh(
+    new THREE.SphereGeometry(0.22,8,8),
+    material(0x005500)
+  );
+  green.position.set(x,3.4,z+0.3);
+  scene.add(green);
+
+  signals.push({red,yellow,green});
+}
+
+for(let p=-120;p<=120;p+=40) {
+  makeSignal(p+8,p+8);
+
+  for(let q=-3;q<=3;q++) {
+    block(p+q,0.08,p+12,0.5,0.03,3,0xffffff);
+  }
+}
+
+// PEDESTRIANS
+const people=[];
+
+for(let i=0;i<12;i++) {
+  const person=new THREE.Group();
+
+  const body=new THREE.Mesh(
+    new THREE.CylinderGeometry(0.3,0.35,1.2,7),
+    material([0x2455cc,0xcc3333,0xeeeeee][i%3])
+  );
+  body.position.y=1.2;
+  person.add(body);
+
+  const head=new THREE.Mesh(
+    new THREE.SphereGeometry(0.3,8,8),
+    material(0xd6a078)
+  );
+  head.position.y=2;
+  person.add(head);
+
+  scene.add(person);
+  person.position.set(9,0,-100+i*16);
+
+  people.push(person);
+}
+
+function updatePeople() {
+  people.forEach(person=>{
+    person.position.z+=0.025;
+    if(person.position.z>120) person.position.z=-120;
+  });
+  }
 // Game loop
 function animate() {
   requestAnimationFrame(animate);
