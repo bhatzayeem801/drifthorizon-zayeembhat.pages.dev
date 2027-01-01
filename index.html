@@ -148,32 +148,7 @@ for(let x=-130;x<=130;x+=20) {
   }
 }
 
-// Colourful buildings and footpaths
-const colours=[0xe9a36c,0x83b7d9,0xd6c7a9,
-0xb18ac7,0xd77c72,0x91b99b];
 
-for(let x=-130;x<=130;x+=20) {
-  for(let z=-130;z<=130;z+=20) {
-    if(x%40===0 || z%40===0) continue;
-
-    let h=12+Math.random()*22;
-
-    block(x,h/2,z,12,h,12,
-      colours[Math.floor(Math.random()*colours.length)]);
-
-    block(x+8,0.2,z,3,0.4,14,0xbab8ad);
-
-    // Trees
-    block(x+9,1.2,z+5,0.5,2.4,0x765033);
-
-    const tree=new THREE.Mesh(
-      new THREE.SphereGeometry(2,7,6),
-      material(0x247b36)
-    );
-    tree.position.set(x+9,3,z+5);
-    scene.add(tree);
-  }
-}
 
 
 // BMW STYLE CAR
