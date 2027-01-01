@@ -357,7 +357,7 @@ for(let i=0;i<12;i++) {
 const keys={};
 let speed=0;
 let cameraMode=0;
-
+const cameraTarget=new THREE.Vector3();
 function bind(id,key) {
   const btn=document.getElementById(id);
   btn.addEventListener("pointerdown",e=>{
