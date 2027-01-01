@@ -482,40 +482,23 @@ function animate() {
   });
 
   if(cameraMode===0) {
-  const camPos=new THREE.Vector3(
+  camera3D.position.set(
     player.position.x+Math.sin(player.rotation.y)*9,
     5,
     player.position.z+Math.cos(player.rotation.y)*9
   );
-
-  camera3D.position.lerp(camPos,0.08);
-
-  cameraTarget.lerp(
-    new THREE.Vector3(player.position.x,1,player.position.z),
-    0.12
-  );
-
-  camera3D.lookAt(cameraTarget);
-
+  camera3D.lookAt(player.position.x,1,player.position.z);
 } else {
-  const camPos=new THREE.Vector3(
+  camera3D.position.set(
     player.position.x,
     2,
     player.position.z
   );
-
-  camera3D.position.lerp(camPos,0.08);
-
-  cameraTarget.lerp(
-    new THREE.Vector3(
-      player.position.x-Math.sin(player.rotation.y)*10,
-      1,
-      player.position.z+Math.cos(player.rotation.y)*10
-    ),
-    0.12
+  camera3D.lookAt(
+    player.position.x-Math.sin(player.rotation.y)*10,
+    1,
+    player.position.z+Math.cos(player.rotation.y)*10
   );
-
-  camera3D.lookAt(cameraTarget);
   }
     
   document.getElementById("speed").textContent=
