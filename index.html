@@ -212,26 +212,47 @@ function createCar(color) {
     car.add(lamp);
   }
 
-  // Wheels and rims
+  
+  // Sporty wheels and alloy rims
   for(let x of [-1.08,1.08]) {
     for(let z of [-1.5,1.5]) {
+
+      // Tyre
       const wheel = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.43,0.43,0.28,20),
-        black
+        new THREE.CylinderGeometry(0.46,0.46,0.32,24),
+        new THREE.MeshStandardMaterial({
+          color:0x080808,
+          roughness:0.9
+        })
       );
       wheel.rotation.z=Math.PI/2;
       wheel.position.set(x,0.48,z);
       car.add(wheel);
 
+      // Alloy rim
       const rim = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.24,0.24,0.3,16),
-        silver
+        new THREE.CylinderGeometry(0.31,0.31,0.34,20),
+        new THREE.MeshStandardMaterial({
+          color:0x999999,
+          metalness:0.85,
+          roughness:0.2
+        })
       );
       rim.rotation.z=Math.PI/2;
       rim.position.set(x,0.48,z);
       car.add(rim);
+
+      // Centre hub
+      const hub = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.10,0.10,0.36,16),
+        material(0x222222)
+      );
+      hub.rotation.z=Math.PI/2;
+      hub.position.set(x,0.48,z);
+      car.add(hub);
     }
   }
+
 
   // Side mirrors
   for(let x of [-1.15,1.15]) {
